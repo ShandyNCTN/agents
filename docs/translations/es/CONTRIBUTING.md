@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to **opensource-agents**! We welcome contributions of all kinds: bug reports, feature requests, documentation improvements, and code changes.
 
-Gracias por tu interés en contribuir a **opensource-agents**. Damos la bienvenida a todo tipo de contribuciones: reportes de bugs, solicitudes de funciones, mejoras en la documentación y cambios de código.
+Gracias por tu interés en contribuir. Damos la bienvenida a todo tipo de contribuciones: reportes de errores, solicitudes de características, mejoras en la documentación y cambios de código.
 
 ---
 
@@ -12,10 +12,6 @@ Gracias por tu interés en contribuir a **opensource-agents**. Damos la bienveni
 - Keep discussions constructive and focused on the technical work.
 - Harassment or discrimination of any form will not be tolerated.
 
-- Sé acogedor, inclusivo y respetuoso con todos los colaboradores.
-- Mantén las discusiones constructivas y centradas en el trabajo técnico.
-- No se tolerará el acoso ni la discriminación de ningún tipo.
-
 ---
 
 ## How to Contribute / Cómo Contribuir
@@ -24,10 +20,6 @@ Gracias por tu interés en contribuir a **opensource-agents**. Damos la bienveni
 - Check existing issues before opening a new one to avoid duplicates.
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.
-
-- Revisa los issues existentes antes de abrir uno nuevo para evitar duplicados.
-- Utiliza títulos claros y descriptivos.
-- Para los reportes de bugs, incluye los pasos para reproducir, el comportamiento esperado frente al real y los detalles del sistema.
 
 ### 2. Pull Requests
 1. Fork the repository and create your branch from `main`:

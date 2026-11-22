@@ -6,10 +6,10 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Code of Conduct
+## Code of Conduct / Kode Etik
 
-- Bersikaplah ramah, inklusif, dan penuh hormat kepada semua kontributor.
-- Jaga diskusi agar tetap membangun dan berfokus pada pekerjaan teknis.
+- Sambut dengan baik, inklusif, dan hormati semua kontributor.
+- Jaga agar diskusi tetap konstruktif dan berfokus pada pekerjaan teknis.
 - Pelecehan atau diskriminasi dalam bentuk apa pun tidak akan ditoleransi.
 
 ---
@@ -22,7 +22,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 - Untuk laporan bug, sertakan langkah-langkah untuk mereproduksi, perilaku yang diharapkan vs yang terjadi, serta detail sistem.
 
 ### 2. Pull Requests
-1. Lakukan fork pada repositori dan buat branch Anda dari `main`:
+1. Fork repositori ini dan buat branch Anda dari `main`:
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -32,9 +32,9 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
    ```
 3. Lakukan perubahan Anda:
    - Ikuti konvensi PEP 8 untuk skrip Python.
-   - Sertakan docstring dan anotasi tipe jika diperlukan.
+   - Sertakan docstring dan anotasi tipe (type annotations) jika diperlukan.
    - Jika memodifikasi skrip, pastikan penanganan error dan logging sudah tepat.
-   - Jaga agar workflow YAML tetap valid dan gunakan kontrol konkurensi.
+   - Jaga agar workflow YAML tetap valid dan gunakan kontrol konkurensi (concurrency controls).
 4. Uji secara lokal sebelum melakukan push:
    ```bash
    # Syntax check all scripts
@@ -47,7 +47,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ## Development Guidelines / Panduan Pengembangan
 
-- **AI Agents**: Skrip menggunakan sintaks `openai` v1+ dan menargetkan `gpt-4o-mini` untuk menjaga biaya API tetap minimal.
+- **AI Agents**: Skrip menggunakan sintaks `openai` v1+ dan menargetkan `gpt-4o-mini` agar biaya API tetap minimal.
 - **Prompts**: Simpan system prompt di `.github/prompts/<agent_name>.txt` alih-alih menyematkan string panjang di dalam kode Python.
 - **Secrets**: JANGAN PERNAH melakukan commit API key atau token. Semua skrip harus membaca secret melalui environment variables.
 

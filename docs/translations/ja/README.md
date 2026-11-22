@@ -2,7 +2,7 @@
 
 > 5 autonomous GitHub Actions agents powered by OpenAI GPT-4o-mini to streamline open-source project management: issue triage, PR review, documentation sync, CI failure debugging, and multi-language community translation.
 
-*OpenAI GPT-4o-mini を搭載した 5 つの自律型 GitHub Actions エージェントにより、オープンソースプロジェクトの管理を効率化します。イシューのトリアージ、PR レビュー、ドキュメント・リリースの同期、CI 失敗の診断、多言語コミュニティ翻訳を行います。*
+*OpenAI GPT-4o-miniを搭載した5つの自律型GitHub Actionsエージェントで、オープンソースプロジェクトの管理を合理化します：Issueのトリアージ、PRレビュー、ドキュメントの同期、CI失敗のデバッグ、多言語コミュニティ翻訳。*
 
 ---
 
