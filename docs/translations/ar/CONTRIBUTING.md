@@ -12,21 +12,21 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 - Keep discussions constructive and focused on the technical work.
 - Harassment or discrimination of any form will not be tolerated.
 
-- كن مرحباً، شاملماً، ومحترماً لجميع المساهمين.
+- كن مرحباً، شاملاً، ومحترماً لجميع المساهمين.
 - حافظ على النقاشات بناءة وتركز على العمل التقني.
-- لن يتم التسامح مع المضايقة أو التمييز بأي شكل من الأشكال.
+- لن يتم التسامح مع التحرش أو التمييز بأي شكل من الأشكال.
 
 ---
 
-## How to Contribute / كيفية المساهمة
+## How to Contribute / كيف تساهم
 
 ### 1. Reporting Issues / الإبلاغ عن المشكلات
 - Check existing issues before opening a new one to avoid duplicates.
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.
 
-- تحقق من المشكلات الموجودة قبل فتح مشكلة جديدة لتجنب التكرار.
-- استخدم عناوين واضحة وطفيفة الوصف.
+- تحقق من المشكلات الحالية قبل فتح مشكلة جديدة لتجنب التكرار.
+- استخدم عناوين واضحة ووصفية.
 - بالنسبة لتقارير الأخطاء، قم تضمين خطوات إعادة إنتاج المشكلة، السلوك المتوقع مقابل الفعلي، وتفاصيل النظام.
 
 ### 2. Pull Requests / طلبات السحب (Pull Requests)
@@ -51,26 +51,26 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 5. Commit with descriptive messages (e.g. `feat: add retry logic to pr_reviewer.py`).
 6. Push to your fork and submit a pull request against `main`.
 
-1. قم بعمل Fork للمستودع وأنشئ فرعك (branch) من `main`:
+1. قم بعمل Fork للمستودع وأنشئ فرعك الخاص من `main`:
    ```bash
    git checkout -b feature/your-feature-name
    ```
-2. تثبيت التبعيات (dependencies):
+2. تثبيت الحزم الاعتمادية:
    ```bash
    pip install -r requirements.txt
    ```
 3. قم بإجراء تعديلاتك:
-   - اتبع اصطلاحات PEP 8 لنصوص بايثون (Python scripts).
-   - قم تضمين التعليقات التوثيقية (docstrings) وتعليقات الأنواع (type annotations) حيثما كان ذلك مناسباً.
-   - إذا كنت تعدل النصوص، تأكد من المعالجة السليمة للأخطاء وتدوين السجلات (logging).
-   - حافظ على صلاحية مسارات عمل YAML واستخدم عناصر التحكم في التزامن (concurrency controls).
-4. اختبار محلياً قبل الدفع (push):
+   - اتبع معايير PEP 8 لنصوص Python.
+   - قم تضمين مستندات التوثيق (docstrings) وتعليقات الأنواع (type annotations) حيثما كان ذلك مناسباً.
+   - إذا كنت تعدل النصوص البرمجية، تأكد من التعامل السليم مع الأخطاء والتسجيل (logging).
+   - حافظ على صلاحية سير عمل YAML واستخدم عناصر التحكم في التزامن.
+4. قم بالتجربة محلياً قبل الدفع (push):
    ```bash
    # Syntax check all scripts
    python -m py_compile scripts/*.py
    ```
-5. قم بعمل Commit برسائل وصفية (مثل `feat: add retry logic to pr_reviewer.py`).
-6. ادفع (push) إلى الـ Fork الخاص بك وقدم طلب سحب (pull request) موجه إلى الفرع `main`.
+5. قم بعمل Commit برسايل وصفية (مثل `feat: add retry logic to pr_reviewer.py`).
+6. ادفع (push) إلى الـ Fork الخاص بك وقدم طلب سحب (pull request) مقابل فرع `main`.
 
 ---
 
@@ -80,9 +80,9 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 - **Prompts**: Store system prompts in `.github/prompts/<agent_name>.txt` rather than embedding long strings in Python code.
 - **Secrets**: NEVER commit API keys or tokens. All scripts must read secrets via environment variables.
 
-- **وكلاء الذكاء الاصطناعي (AI Agents)**: تستخدم النصوص بناء الجملة لـ `openai` v1+ وتستهدف `gpt-4o-mini` للحفاظ على تكاليف API في الحد الأدنى.
-- **التوجيهات (Prompts)**: قم بتخزين توجيهات النظام في `.github/prompts/<agent_name>.txt` بدلاً من تضمين سلاسل نصية طويلة في كود بايثون.
-- **الأسرار (Secrets)**: لا تقم أبداً بـ commit لمفاتيح API أو الرموز المميزة (tokens). يجب أن تقرأ جميع النصوص الأسرار عبر متغيرات البيئة (environment variables).
+- **وكلاء الذكاء الاصطناعي (AI Agents)**: تستخدم النصوص البرمجية صيغة `openai` v1+ وتستهدف `gpt-4o-mini` للحفاظ على الحد الأدنى من تكاليف الـ API.
+- **موجهات الأوامر (Prompts)**: قم بتخزين موجهات النظام في `.github/prompts/<agent_name>.txt` بدلاً من تضمين نصوص طويلة داخل كود Python.
+- **الأسرار (Secrets)**: لا تقم أبداً بـ commit لمفاتيح الـ API أو الرموز (tokens). يجب على جميع النصوص قراءة الأسرار عبر متغيرات البيئة (environment variables).
 
 ---
 
@@ -104,4 +104,4 @@ To trigger automated translation updates, label an issue with `translate` or run
 - `es` — الإسبانية (Español)
 - `ar` — العربية (العربية)
 
-لتشغيل تحديثات الترجمة الآلية، ضع تسمية (label) على المشكلة بـ `translate` أو قم بتشغيل مسار العمل (workflow) يدويًا عبر GitHub Actions.
+لتشغيل تحديثات الترجمة الآلية، قم بوضع تصنيف `translate` على المشكلة أو قم بتشغيل سير العمل يدوياً عبر GitHub Actions.
