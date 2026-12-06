@@ -1,12 +1,12 @@
-# Contributing Guidelines / Panduan Berkontribusi
+# Contributing Guidelines / Guía de Contribución
 
 Thank you for your interest in contributing to **opensource-agents**! We welcome contributions of all kinds: bug reports, feature requests, documentation improvements, and code changes.
 
-Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kontribusi: laporan bug, permintaan fitur, perbaikan dokumentasi, dan kode.
+Gracias por tu interés en contribuir. Damos la bienvenida a todo tipo de contribuciones: reportes de bugs, solicitudes de funcionalidades, mejoras en la documentación y cambios de código.
 
 ---
 
-## Code of Conduct
+## Code of Conduct / Código de Conducta
 
 - Be welcoming, inclusive, and respectful to all contributors.
 - Keep discussions constructive and focused on the technical work.
@@ -14,9 +14,9 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## How to Contribute
+## How to Contribute / Cómo Contribuir
 
-### 1. Reporting Issues
+### 1. Reporting Issues / Reportar Problemas
 - Check existing issues before opening a new one to avoid duplicates.
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.
@@ -45,7 +45,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Development Guidelines
+## Development Guidelines / Pautas de Desarrollo
 
 - **AI Agents**: Scripts use `openai` v1+ syntax and target `gpt-4o-mini` to keep API costs minimal.
 - **Prompts**: Store system prompts in `.github/prompts/<agent_name>.txt` rather than embedding long strings in Python code.
@@ -53,7 +53,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Translations
+## Translations / Traducciones
 
 We maintain community translations for documentation files in `docs/translations/`:
 - `id` — Indonesian (Bahasa Indonesia)

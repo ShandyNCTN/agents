@@ -2,7 +2,7 @@
 
 > 5 autonomous GitHub Actions agents powered by OpenAI GPT-4o-mini to streamline open-source project management: issue triage, PR review, documentation sync, CI failure debugging, and multi-language community translation.
 
-*基于 OpenAI GPT-4o-mini 的 5 个自主 GitHub Actions 智能体，旨在简化开源项目管理：Issue 分类与处理、PR 审查、文档同步、CI 失败排查以及多语言社区翻译。*
+*基于 OpenAI GPT-4o-mini 的 5 个自主 GitHub Actions 智能体，旨在简化开源项目管理：Issue 分类、PR 审查、文档同步、CI 故障调试以及多语言社区翻译。*
 
 ---
 
@@ -84,7 +84,7 @@ opensource-agents/
 
 ---
 
-## 🚀 Setup Instructions / 安装指南
+## 🚀 Setup Instructions / 安装说明
 
 ### 1. Store GitHub Repo Secret
 

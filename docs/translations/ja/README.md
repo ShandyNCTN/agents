@@ -1,52 +1,52 @@
 # Open Source AI Agents for GitHub
 
-> 5 autonomous GitHub Actions agents powered by OpenAI GPT-4o-mini to streamline open-source project management: issue triage, PR review, documentation sync, CI failure debugging, and multi-language community translation.
+> OpenAI GPT-4o-mini を活用した5つの自律型 GitHub Actions エージェントが、オープンソースのプロジェクト管理を効率化します：Issue のトリアージ、PR のレビュー、ドキュメントの同期、CI 障害のデバッグ、多言語コミュニティ翻訳。
 
-*OpenAI GPT-4o-mini を活用した5つの自律型 GitHub Actions エージェント。オープンソースプロジェクトの管理を効率化します（Issue トライージ、PR レビュー、ドキュメント/リリース同期、CI 失敗のデバッグ、多言語コミュニティ翻訳）。*
-
----
-
-## 🤖 The 5 Agents
-
-| Agent | Workflow | Script | Trigger | Capabilities |
-|-------|----------|--------|---------|--------------|
-| **1. Issue Triage** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | Categorise labels (`bug`, `enhancement`, `documentation`, `question`), detect duplicate issues via cosine embeddings similarity, answer questions with FAQ links, **smart severity scoring** (`low`, `medium`, `high`, `critical`) with automatic `sla:24h` SLA labels, and **Automated Bug Reproduction Harness (MRE)** synthesizer with 1-command verification. |
-| **2. PR Reviewer** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | Unified diff review for bugs, style, and performance; **Static Security Engine** scanning diff for hardcoded secrets/tokens/JWTs/DB URIs/SQLi/path traversal/eval/exec; **Auto-Test Generator** synthesizing complete runnable `pytest`/`unittest` test suites for untested changes. |
-| **3. Docs & Release Notes** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | Detect documentation drift from commits; generate structured markdown changelogs from merged PRs, update `CHANGELOG.md` & GitHub release body; **Semantic Breaking Changes & Migration Guide** detecting deleted/renamed public APIs and signature changes with Before/After migration guides. |
-| **4. CI Debugger** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | Fetch failed step logs from GitHub Actions run zip, diagnose root cause via LLM; **Real Auto-Heal PR** that automatically branches (`auto-fix/ci-run-<id>`), commits targeted file fix, and opens a Pull Request with diagnosis and fix explanation. |
-| **5. Community & Translation** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | Translate docs to 5 languages (`id`, `zh`, `ja`, `es`, `ar`); **Contributor Lint & Onboarding Mentor** checking PR commit messages against Conventional Commits, verifying branch sync, and delivering empathetic personalized mentorship in contributor's native language. |
+*Sistem otomasi 5 agent GitHub Actions bertenaga OpenAI GPT-4o-mini untuk mempermudah pengelolaan proyek open-source: triage issue, review PR, sinkronisasi dokumentasi & rilis, diagnosis kegagalan CI, dan penerjemahan komunitas multi-bahasa.*
 
 ---
 
-## 🌟 Advanced Superpowers
+## 🤖 5つのエージェント
 
-### 1. Automated Bug Reproduction Harness (Issue Triage)
-When a bug report is filed, the triage agent analyzes stack traces and code snippets to synthesize a standalone, runnable reproduction script (`python`, `javascript`, or `sh`) and posts it directly to the issue:
+| エージェント | ワークフロー | スクリプト | トリガー | 機能 |
+|---|---|---|---|---|
+| **1. Issue トリアージ** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | ラベルの分類 (`bug`, `enhancement`, `documentation`, `question`)、コサイン類似度エンベディングによる重複 Issue の検出、FAQ リンク付きの質問への回答、自動 `sla:24h` SLA ラベル付きの**スマート重要度スコアリング** (`low`, `medium`, `high`, `critical`)、および 1 コマンドで検証可能な**自動バグ再現ハーネス (MRE)** シセサイザー。 |
+| **2. PR レビュアー** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | バグ、スタイル、パフォーマンスに関する統合 diff レビュー；ハードコードされた機密情報/トークン/JWT/DB URI/SQLi/パストラバーサル/eval/exec の diff をスキャンする**静的セキュリティエンジン**；未テストの変更に対して完全に実行可能な `pytest`/`unittest` テストスイートを合成する**自動テストジェネレーター**。 |
+| **3. ドキュメント & リリースノート** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | コミットからのドキュメントの乖離の検出；マージされた PR からの構造化されたマークダウン変更履歴の生成、`CHANGELOG.md` & GitHub リリース本文の更新；削除/リネームされたパブリック API やシグネチャの変更を移行ガイド (Before/After) と共に検出する**セマンティックな破壊的変更 & 移行ガイド**。 |
+| **4. CI デバッガー** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | GitHub Actions 実行の zip から失敗したステップのログを取得し、LLM を介して根本原因を診断；自動的にブランチを作成し (`auto-fix/ci-run-<id>`)、対象ファイルの修正をコミットし、診断と修正の説明を含む Pull Request をオープンする**リアル自動修復 PR**。 |
+| **5. コミュニティ & 翻訳** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | ドキュメントを5つの言語 (`id`, `zh`, `ja`, `es`, `ar`) に翻訳；Conventional Commits に照らし合わせて PR のコミットメッセージをチェックし、ブランチの同期を検証し、コントリビューターの母国語で共感的な個別メンターシップを提供する**コントリビューターリンター & オンボードメンター**。 |
+
+---
+
+## 🌟 高度なスーパーパワー
+
+### 1. 自動バグ再現ハーネス (Issue トリアージ)
+バグ報告が登録されると、トリアージエージェントがスタックトレースとコードスニペットを分析して、スタンドアロンで実行可能な再現スクリプト (`python`, `javascript`, または `sh`) を合成し、Issue に直接投稿します：
 ```bash
 # 🤖 Automated Bug Reproduction Harness
 # Run with one command:
 python repro.py
 ```
-Critical bugs automatically receive `severity:critical` and `sla:24h` labels for expedited incident response.
+重大なバグには、迅速なインシデント対応のために `severity:critical` と `sla:24h` のラベルが自動的に付与されます。
 
-### 2. Auto-Test Generator & Security Rule Engine (PR Reviewer)
-- **Static Security Engine**: Diff additions are pre-scanned against patterns for API keys, OpenAI/GitHub/AWS tokens, JWT secrets, DB connection strings, SQL injection strings, directory traversal, and dynamic `eval`/`exec`.
-- **Auto-Test Generator**: If code changes lack unit tests, the reviewer generates a complete, copy-pasteable `pytest` or `unittest` test suite covering the new logic and edge cases.
+### 2. 自動テストジェネレーター & セキュリティルールエンジン (PR レビュアー)
+- **静的セキュリティエンジン**: API キー、OpenAI/GitHub/AWS トークン、JWT シークレット、DB 接続文字列、SQL インジェクション文字列、ディレクトリトラバーサル、動的な `eval`/`exec` のパターンに対して、追加された diff が事前スキャンされます。
+- **自動テストジェネレーター**: コードの変更に単体テストが不足している場合、レビュアーが新しいロジックとエッジケースを網羅した、コピー＆ペースト可能な完全な `pytest` または `unittest` テストスイートを生成します。
 
-### 3. Semantic Breaking Changes & Migration Guide (Docs & Release)
-Automatically identifies breaking changes across merged pull requests (renamed/deleted APIs, altered function signatures, modified environment variables) and generates a dedicated `### ⚠️ Breaking Changes & Migration Guide` in `CHANGELOG.md` with step-by-step Before/After migration examples.
+### 3. セマンティックな破壊的変更 & 移行ガイド (ドキュメント & リリース)
+マージされたプルリクエスト全体の破壊的変更（リネーム/削除された API、変更された関数のシグネチャ、変更された環境変数）を自動的に特定し、ステップバイステップの Before/After 移行例を含む専用の `### ⚠️ Breaking Changes & Migration Guide` を `CHANGELOG.md` 内に生成します。
 
-### 4. Real Auto-Heal PRs (CI Debugger)
-When a CI workflow fails, the CI debugger diagnoses the failure and—for targeted, fixable errors (dependency pins, typos, syntax issues, broken imports)—creates a dedicated branch (`auto-fix/ci-run-<run_id>`), commits the fix using the GitHub API, and opens a Pull Request ready for review.
+### 4. リアル自動修復 PR (CI デバッガー)
+CI ワークフローが失敗した場合、CI デバッガーが障害を診断し、対象を絞った修正可能なエラー（依存関係のピン留め、タイポ、構文エラー、壊れたインポート）に対しては、専用のブランチを作成し (`auto-fix/ci-run-<run_id>`)、GitHub API を使用して修正をコミットし、レビュー準備の整った Pull Request をオープンします。
 
-### 5. Contributor Lint & Onboarding Mentor (Community & Translation)
-- **Conventional Commits Lint**: Inspects all commit subjects in the PR against conventional commit standards (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
-- **Branch Sync Check**: Compares the PR branch against the target branch and warns if it has fallen behind.
-- **Localized Mentorship**: Detects the contributor's primary language from profile location/bio or PR content and delivers warm, localized mentorship and onboarding guidance.
+### 5. コントリビューターリンター & オンボードメンター (コミュニティ & 翻訳)
+- **Conventional Commits リンター**: PR 内のすべてのコミット件名を、Conventional Commits の標準 (`feat:`, `fix:`, `docs:`, `chore:` など) に照らし合わせて検査します。
+- **ブランチ同期チェック**: PR ブランチとターゲットブランチを比較し、遅れが生じている場合に警告します。
+- **ローカライズされたメンターシップ**: プロフィールの場所/自己紹介または PR のコンテンツからコントリビューターの主要言語を検出し、温かみのあるローカライズされたメンターシップとオンボーディングガイダンスを提供します。
 
 ---
 
-## 📁 Repository Structure
+## 📁 リポジトリ構造
 
 ```
 opensource-agents/
@@ -84,32 +84,32 @@ opensource-agents/
 
 ---
 
-## 🚀 Setup Instructions / セットアップ手順
+## 🚀 Setup Instructions / Petunjuk Pengaturan
 
-### 1. Store GitHub Repo Secret
+### 1. GitHub リポジトリシークレットの保存
 
-1. Open your repository on GitHub.
-2. Go to **Settings** > **Secrets and variables** > **Actions**.
-3. Click **New repository secret**.
+1. GitHub でリポジトリを開きます。
+2. **Settings** > **Secrets and variables** > **Actions** に移動します。
+3. **New repository secret** をクリックします。
 4. Name: `OPENAI_API_KEY`
-5. Value: Your OpenAI API key starting with `sk-...`
-6. Click **Add secret**.
+5. Value: `sk-...` で始まる OpenAI API キー
+6. **Add secret** をクリックします。
 
-> **Note:** `GITHUB_TOKEN` is automatically created and injected by GitHub Actions for every run. You do not need to add it manually.
+> **注意:** `GITHUB_TOKEN` は、すべての実行に対して GitHub Actions によって自動的に作成およびインジェクトされます。手動で追加する必要はありません。
 
-### 2. Enable Workflow Permissions
+### 2. ワークフロー権限の有効化
 
-By default, GitHub Actions tokens have read-only permissions in new repositories. Enable write access:
+デフォルトでは、新しいリポジトリ内の GitHub Actions トークンには読み取り専用の権限が付与されています。書き込みアクセスを有効にしてください：
 
-1. Go to **Settings** > **Actions** > **General**.
-2. Scroll to **Workflow permissions**.
-3. Select **Read and write permissions**.
-4. Check **Allow GitHub Actions to create and approve pull requests**.
-5. Click **Save**.
+1. **Settings** > **Actions** > **General** に移動します。
+2. **Workflow permissions** までスクロールします。
+3. **Read and write permissions** を選択します。
+4. **Allow GitHub Actions to create and approve pull requests** にチェックを入れます。
+5. **Save** をクリックします。
 
-### 3. Local Testing
+### 3. ローカルテスト
 
-To test scripts locally before pushing:
+プッシュする前にローカルでスクリプトをテストするには：
 
 ```bash
 # Clone the repository
@@ -128,7 +128,7 @@ cp .env.example .env
 # Edit .env with your actual OPENAI_API_KEY and GITHUB_TOKEN
 ```
 
-Run a syntax check across all scripts:
+すべてのスクリプトに対して構文チェックを実行します：
 
 ```bash
 python -m py_compile scripts/*.py
@@ -136,15 +136,15 @@ python -m py_compile scripts/*.py
 
 ---
 
-## ⚙️ Configuration & Customization
+## ⚙️ 設定 & カスタマイズ
 
-- **Model**: All scripts use `gpt-4o-mini` for fast response times and low cost. You can change `model="gpt-4o-mini"` to `gpt-4o` in `scripts/*.py` if needed.
-- **Prompts**: Edit prompts in `.github/prompts/` to fit your project's coding standards, tone of voice, or specific issue labels.
-- **Duplicate Threshold**: In `scripts/issue_triage.py`, adjust `DUPLICATE_THRESHOLD = 0.90` (0.0 to 1.0) to control how aggressively similar issues are flagged.
-- **Target Languages**: In `scripts/community_translate.py`, modify `TARGET_LANGUAGES` to add or remove language codes.
+- **モデル**: すべてのスクリプトで、高速な応答時間と低コストを実現するために `gpt-4o-mini` が使用されています。必要に応じて、`scripts/*.py` 内の `model="gpt-4o-mini"` を `gpt-4o` に変更できます。
+- **プロンプト**: プロジェクトのコーディング標準、口調、または特定の Issue ラベルに合わせて、`.github/prompts/` 内のプロンプトを編集します。
+- **重複の閾値**: `scripts/issue_triage.py` 内で `DUPLICATE_THRESHOLD = 0.90` (0.0 から 1.0) を調整し、類似した Issue をフラグ付けする積極性を制御します。
+- **ターゲット言語**: `scripts/community_translate.py` 内で `TARGET_LANGUAGES` を修正して、言語コードの追加や削除を行います。
 
 ---
 
-## 📄 License
+## 📄 ライセンス
 
-MIT License. Free to use and modify for any open-source or commercial project.
+MIT ライセンス。オープンソースまたは商用プロジェクトで自由に使用および変更できます。

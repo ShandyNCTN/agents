@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing to **opensource-agents**! We welcome contributions of all kinds: bug reports, feature requests, documentation improvements, and code changes.
 
-شكراً لاهتمامك بالمساهمة في **opensource-agents**! نرحب بجميع أنواع المساهمات: تقارير الأخطاء، طلبات الميزات، تحسينات التوثيق، وتعديلات الكود.
+شكراً لاهتمامك بالمساهمة في **opensource-agents**! نرحب بجميع أنواع المساهمات: تقارير الأخطاء، طلبات الميزات، تحسينات التوثيق، وتغييرات الكود البرمجي.
 
 ---
 
@@ -12,9 +12,9 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 - Keep discussions constructive and focused on the technical work.
 - Harassment or discrimination of any form will not be tolerated.
 
-- كن مرحباً، شاملاً، ومحترماً لجميع المساهمين.
+- كن مرحباً وشاملاً ومحترماً لجميع المساهمين.
 - حافظ على النقاشات بناءة وتركز على العمل التقني.
-- لن يتم التسامح مع التحرش أو التمييز بأي شكل من الأشكال.
+- لن يتم التسامح مع أي شكل من أشكال التحرش أو التمييز.
 
 ---
 
@@ -25,9 +25,9 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.
 
-- تحقق من المشكلات الحالية قبل فتح مشكلة جديدة لتجنب التكرار.
-- استخدم عناوين واضحة ووصفية.
-- بالنسبة لتقارير الأخطاء، قم تضمين خطوات إعادة إنتاج المشكلة، السلوك المتوقع مقابل الفعلي، وتفاصيل النظام.
+- تحقق من المشكلات الموجودة مسبقاً قبل فتح مشكلة جديدة لتجنب التكرار.
+- استخدم عناوين واضحة وცبرة.
+- بالنسبة لتقارير الأخطاء، قم بتضمين خطوات إعادة إنتاج الخطأ، السلوك المتوقع مقابل السلوك الفعلي، وتفاصيل النظام.
 
 ### 2. Pull Requests / طلبات السحب (Pull Requests)
 1. Fork the repository and create your branch from `main`:
@@ -55,22 +55,22 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
    ```bash
    git checkout -b feature/your-feature-name
    ```
-2. تثبيت الحزم الاعتمادية:
+2. ثبّت الحزم التابعة:
    ```bash
    pip install -r requirements.txt
    ```
 3. قم بإجراء تعديلاتك:
    - اتبع معايير PEP 8 لنصوص Python.
-   - قم تضمين مستندات التوثيق (docstrings) وتعليقات الأنواع (type annotations) حيثما كان ذلك مناسباً.
-   - إذا كنت تعدل النصوص البرمجية، تأكد من التعامل السليم مع الأخطاء والتسجيل (logging).
-   - حافظ على صلاحية سير عمل YAML واستخدم عناصر التحكم في التزامن.
-4. قم بالتجربة محلياً قبل الدفع (push):
+   - قم بتضمين توثيق الدوال (docstrings) وتعليقات الأنواع (type annotations) حيثما كان ذلك مناسباً.
+   - إذا كنت تعدل النصوص البرمجية، فتأكد من معالجة الأخطاء والتسجيل (logging) بشكل صحيح.
+   - حافظ على صلاحية مهام YAML واستخدم عناصر التحكم في التزامن.
+4. اختبر محلياً قبل الدفع (push):
    ```bash
    # Syntax check all scripts
    python -m py_compile scripts/*.py
    ```
-5. قم بعمل Commit برسايل وصفية (مثل `feat: add retry logic to pr_reviewer.py`).
-6. ادفع (push) إلى الـ Fork الخاص بك وقدم طلب سحب (pull request) مقابل فرع `main`.
+5. قم بعمل Commit برسائل توضيحية (مثل `feat: add retry logic to pr_reviewer.py`).
+6. ادفع (push) إلى نسختك المفروكة (fork) وأرسل طلب سحب (pull request) موجه نحو `main`.
 
 ---
 
@@ -80,9 +80,9 @@ Thank you for your interest in contributing to **opensource-agents**! We welcome
 - **Prompts**: Store system prompts in `.github/prompts/<agent_name>.txt` rather than embedding long strings in Python code.
 - **Secrets**: NEVER commit API keys or tokens. All scripts must read secrets via environment variables.
 
-- **وكلاء الذكاء الاصطناعي (AI Agents)**: تستخدم النصوص البرمجية صيغة `openai` v1+ وتستهدف `gpt-4o-mini` للحفاظ على الحد الأدنى من تكاليف الـ API.
-- **موجهات الأوامر (Prompts)**: قم بتخزين موجهات النظام في `.github/prompts/<agent_name>.txt` بدلاً من تضمين نصوص طويلة داخل كود Python.
-- **الأسرار (Secrets)**: لا تقم أبداً بـ commit لمفاتيح الـ API أو الرموز (tokens). يجب على جميع النصوص قراءة الأسرار عبر متغيرات البيئة (environment variables).
+- **وكلاء الذكاء الاصطناعي (AI Agents)**: تستخدم النصوص البرمجية صيغة `openai` الإصدار 1+ وتستهدف نموذج `gpt-4o-mini` للحفاظ على الحد الأدنى من تكاليف واجهة برمجة التطبيقات (API).
+- **التوجيهات (Prompts)**: قم بتخزين توجيهات النظام في المسار `.github/prompts/<agent_name>.txt` بدلاً من تضمين نصوص طويلة داخل كود Python.
+- **المعلومات السرية (Secrets)**: لا تقم أبداً برفع (commit) مفاتيح API أو الرموز المميزة (tokens). يجب على جميع النصوص قراءة الأسرار عبر متغيّرات البيئة (environment variables).
 
 ---
 
@@ -97,11 +97,11 @@ We maintain community translations for documentation files in `docs/translations
 
 To trigger automated translation updates, label an issue with `translate` or run the workflow manually via GitHub Actions.
 
-نحن نحتفظ بترجمات المجتمع لملفات التوثيق في `docs/translations/`:
+نحن نحتفظ بترجمات مجتمعية لملفات التوثيق في `docs/translations/`:
 - `id` — الإندونيسية (Bahasa Indonesia)
 - `zh` — الصينية المبسطة (简体中文)
 - `ja` — اليابانية (日本語)
 - `es` — الإسبانية (Español)
 - `ar` — العربية (العربية)
 
-لتشغيل تحديثات الترجمة الآلية، قم بوضع تصنيف `translate` على المشكلة أو قم بتشغيل سير العمل يدوياً عبر GitHub Actions.
+لتشغيل تحديثات الترجمة الآلية، قم بوضع تصنيف (label) للمشكلة باسم `translate` أو قم بتشغيل سير العمل (workflow) يدويًا عبر GitHub Actions.

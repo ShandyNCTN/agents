@@ -2,7 +2,7 @@
 
 > 5 autonomous GitHub Actions agents powered by OpenAI GPT-4o-mini to streamline open-source project management: issue triage, PR review, documentation sync, CI failure debugging, and multi-language community translation.
 
-*نظام أتمتة يتكون من 5 وكلاء (Agents) يعملون عبر GitHub Actions مدعومين بـ OpenAI GPT-4o-mini لتسهيل إدارة مشاريع المصادر المفتوحة: فرز المشكلات (Issues)، مراجعة طلبات السحب (PRs)، مزامنة التوثيق والإصدارات، تشخيص أخطاء التكامل المستمر (CI)، والترجمة المجتمعية متعددة اللغات.*
+*نظام أتمتة يتكون من 5 وكلاء عبر GitHub Actions مدعومين بنموذج OpenAI GPT-4o-mini لتسهيل إدارة المشاريع مفتوحة المصدر: تصنيف المشكلات (Issues)، مراجعة طلبات السحب (PRs)، مزامنة التوثيق والإصدارات، تشخيص أخطاء CI، والترجمة المجتمعية متعددة اللغات.*
 
 ---
 
@@ -10,39 +10,39 @@
 
 | Agent | Workflow | Script | Trigger | Capabilities |
 |-------|----------|--------|---------|--------------|
-| **1. Issue Triage** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | تصنيف التسميات (`bug`, `enhancement`, `documentation`, `question`)، اكتشاف المشكلات المكررة عبر تشابه تضمينات جيب التمام (cosine embeddings)، الإجابة عن الأسئلة باستخدام روابط الأسئلة الشائعة (FAQ)، **تسجيل درجات الخطورة الذكية** (`low`, `medium`, `high`, `critical`) مع تسميات SLA تلقائية `sla:24h`، ومولد **أداة إعادة إنتاج الأخطاء الآلية (MRE)** مع التحقق بأمر واحد. |
-| **2. PR Reviewer** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | مراجعة التغييرات الموحدة (Unified diff) للأخطاء، النمط، والأداء؛ **محرك الأمان الثابت** لفحص التغييرات بحثاً عن الأسرار/الرموز الثابتة (hardcoded)/JWTs/روابط قواعد البيانات/حقن SQL/اجتياز المسارات (path traversal)/eval/exec؛ **مولد الاختبارات الآلي** لإنشاء حزم اختبار `pytest`/`unittest` كاملة وقابلة للتنفيذ للتغييرات غير المختبرة. |
-| **3. Docs & Release Notes** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | اكتشاف انحراف التوثيق من الـ commits؛ إنشاء سجلات تغيير (changelogs) منظمة بترميز Markdown من طلبات السحب المدمجة، وتحديث ملف `CHANGELOG.md` ومحتوى إصدار GitHub؛ **دليل التغييرات الجذرية ودليل الترحيل الدلالي** لاكتشاف واجهات برمجة التطبيقات (APIs) العامة المحذوفة/المعاد تسميتها وتغييرات التوقيع مع أدلة ترحيل قبل/بعد. |
-| **4. CI Debugger** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | جلب سجلات الخطوات الفاشلة من ملف ZIP لتشغيل GitHub Actions، وتشخيص السبب الجذري عبر نموذج لغوي كبير (LLM)؛ **طلب سحب الإصلاح الذاتي الحقيقي** الذي يقوم تلقائياً بإنشاء فرع (`auto-fix/ci-run-<id>`)، وارتكاب (commit) إصلاح الملف المستهدف، وفتح طلب سحب مع التشخيص وشرح الإصلاح. |
-| **5. Community & Translation** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | ترجمة التوثيق إلى 5 لغات (`id`, `zh`, `ja`, `es`, `ar`)؛ **مرشد فحص التزام المساهمين والترحيب** للتحقق من رسائل الـ commit مقارنة بمعايير Conventional Commits، والتحقق من مزامنة الفروع، وتقديم توجيهات إرشادية وترحيبية مخصصة ومتعاطفة بلغة المساهم الأصلية. |
+| **1. Issue Triage** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | Categorise labels (`bug`, `enhancement`, `documentation`, `question`), detect duplicate issues via cosine embeddings similarity, answer questions with FAQ links, **smart severity scoring** (`low`, `medium`, `high`, `critical`) with automatic `sla:24h` SLA labels, and **Automated Bug Reproduction Harness (MRE)** synthesizer with 1-command verification. |
+| **2. PR Reviewer** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | Unified diff review for bugs, style, and performance; **Static Security Engine** scanning diff for hardcoded secrets/tokens/JWTs/DB URIs/SQLi/path traversal/eval/exec; **Auto-Test Generator** synthesizing complete runnable `pytest`/`unittest` test suites for untested changes. |
+| **3. Docs & Release Notes** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | Detect documentation drift from commits; generate structured markdown changelogs from merged PRs, update `CHANGELOG.md` & GitHub release body; **Semantic Breaking Changes & Migration Guide** detecting deleted/renamed public APIs and signature changes with Before/After migration guides. |
+| **4. CI Debugger** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | Fetch failed step logs from GitHub Actions run zip, diagnose root cause via LLM; **Real Auto-Heal PR** that automatically branches (`auto-fix/ci-run-<id>`), commits targeted file fix, and opens a Pull Request with diagnosis and fix explanation. |
+| **5. Community & Translation** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | Translate docs to 5 languages (`id`, `zh`, `ja`, `es`, `ar`); **Contributor Lint & Onboarding Mentor** checking PR commit messages against Conventional Commits, verifying branch sync, and delivering empathetic personalized mentorship in contributor's native language. |
 
 ---
 
 ## 🌟 Advanced Superpowers
 
 ### 1. Automated Bug Reproduction Harness (Issue Triage)
-عند تقديم تقرير خطأ (bug report)، يقوم وكيل الفرز بتحليل مساراتكداس التنفيذ (stack traces) ومقتطفات الكود لتركيب نص إعادة إنتاج مستقل وقابل للتنفيذ (`python`، `javascript`، أو `sh`) ونشره مباشرة على المشكلة:
+When a bug report is filed, the triage agent analyzes stack traces and code snippets to synthesize a standalone, runnable reproduction script (`python`, `javascript`, or `sh`) and posts it directly to the issue:
 ```bash
 # 🤖 Automated Bug Reproduction Harness
 # Run with one command:
 python repro.py
 ```
-تتلقى الأخطاء الحرجة تلقائياً تسميات `severity:critical` و `sla:24h` لاستجابة أسرع للحوادث.
+Critical bugs automatically receive `severity:critical` and `sla:24h` labels for expedited incident response.
 
 ### 2. Auto-Test Generator & Security Rule Engine (PR Reviewer)
-- **محرك الأمان الثابت**: يتم الفحص المسبق للإضافات في التغييرات مقابل أنماط مفاتيح API، رموز OpenAI/GitHub/AWS، أسرار JWT، سلاسل اتصال قواعد البيانات، سلاسل حقن SQL، اجتياز الدلائل، و `eval`/`exec` الديناميكية.
-- **مولد الاختبارات الآلي**: إذا كانت تغييرات الكود تفتقر إلى اختبارات الوحدة (unit tests)، يقوم المراجع بإنشاء حزم اختبار `pytest` أو `unittest` كاملة وقابلة للنسخ واللصق تغطي المنطق الجديد والحالات الحدية (edge cases).
+- **Static Security Engine**: Diff additions are pre-scanned against patterns for API keys, OpenAI/GitHub/AWS tokens, JWT secrets, DB connection strings, SQL injection strings, directory traversal, and dynamic `eval`/`exec`.
+- **Auto-Test Generator**: If code changes lack unit tests, the reviewer generates a complete, copy-pasteable `pytest` or `unittest` test suite covering the new logic and edge cases.
 
 ### 3. Semantic Breaking Changes & Migration Guide (Docs & Release)
-يحدد تلقائياً التغييرات الجذرية عبر طلبات السحب المدمجة (واجهات برمجة التطبيقات المعاد تسميتها/المحذوفة، توقيعات الدوال المعدلة، متغيرات البيئة المعدلة) وينشئ قسماً مخصصاً `### ⚠️ Breaking Changes & Migration Guide` في ملف `CHANGELOG.md` مع أمثلة ترحيل خطوة بخطوة قبل/بعد.
+Automatically identifies breaking changes across merged pull requests (renamed/deleted APIs, altered function signatures, modified environment variables) and generates a dedicated `### ⚠️ Breaking Changes & Migration Guide` in `CHANGELOG.md` with step-by-step Before/After migration examples.
 
 ### 4. Real Auto-Heal PRs (CI Debugger)
-عند فشل سير عمل التكامل المستمر (CI workflow)، يقوم مُصحح أخطاء CI بتشخيص الفشل — وللأخطاء المستهدفة القابلة للـإصلاح (تثبيت التبعيات، الأخطاء الإملائية، أخطاء بناء الجملة، الواردات المكسورة) — بإنشاء فرع مخصص (`auto-fix/ci-run-<run_id>`)، وارتكاب الإصلاح باستخدام GitHub API، وفتح طلب سحب جاهز للمراجعة.
+When a CI workflow fails, the CI debugger diagnoses the failure and—for targeted, fixable errors (dependency pins, typos, syntax issues, broken imports)—creates a dedicated branch (`auto-fix/ci-run-<run_id>`), commits the fix using the GitHub API, and opens a Pull Request ready for review.
 
 ### 5. Contributor Lint & Onboarding Mentor (Community & Translation)
-- **فحص الالتزام التقليدي (Conventional Commits Lint)**: ي فحص جميع عناوين الـ commits في طلب السحب مقابل معايير الالتزام التقليدي (`feat:`، `fix:`, `docs:`, `chore:`, إلخ).
-- **فحص مزامنة الفروع**: يقارن فرع طلب السحب بالفرع المستهدف ويحذر إذا كان متأخراً.
-- **الإرشاد المحلي**: يكتشف لغة المساهم الأساسية من موقع الملف الشخصي/السيرة الذاتية أو محتوى طلب السحب ويقدم إرشادات ترحيبية وإرشادية محلية دافئة.
+- **Conventional Commits Lint**: Inspects all commit subjects in the PR against conventional commit standards (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
+- **Branch Sync Check**: Compares the PR branch against the target branch and warns if it has fallen behind.
+- **Localized Mentorship**: Detects the contributor's primary language from profile location/bio or PR content and delivers warm, localized mentorship and onboarding guidance.
 
 ---
 
