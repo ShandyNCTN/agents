@@ -6,7 +6,7 @@
 
 ---
 
-## 🤖 The 5 Agents
+## 🤖 Los 5 Agents
 
 | Agent | Workflow | Script | Trigger | Capabilities |
 |-------|----------|--------|---------|--------------|
@@ -18,31 +18,31 @@
 
 ---
 
-## 🌟 Súper poderes avanzados
+## 🌟 Superpoderes Avanzados
 
-### 1. Sistema Automatizado de Reproducción de Errores (Issue Triage)
-Cuando se reporta un error (bug), el agente de triaje analiza los rastros de pila (*stack traces*) y fragmentos de código para sintetizar un script de reproducción independiente y ejecutable (`python`, `javascript` o `sh`) y lo publica directamente en el issue:
+### 1. Automated Bug Reproduction Harness (Issue Triage)
+When a bug report is filed, the triage agent analyzes stack traces and code snippets to synthesize a standalone, runnable reproduction script (`python`, `javascript`, or `sh`) and posts it directly to the issue:
 ```bash
 # 🤖 Automated Bug Reproduction Harness
 # Run with one command:
 python repro.py
 ```
-Los errores críticos reciben automáticamente las etiquetas `severity:critical` y `sla:24h` para una respuesta rápida ante incidentes.
+Critical bugs automatically receive `severity:critical` and `sla:24h` labels for expedited incident response.
 
-### 2. Generador de Pruebas Automáticas y Motor de Reglas de Seguridad (PR Reviewer)
-- **Motor de Seguridad Estática**: Las adiciones en el diff se escanean previamente en busca de patrones de claves API, tokens de OpenAI/GitHub/AWS, secretos JWT, cadenas de conexión de bases de datos, cadenas de inyección SQL, *directory traversal* y funciones dinámicas como `eval`/`exec`.
-- **Generador de Pruebas Automáticas**: Si los cambios de código carecen de pruebas unitarias, el revisor genera una suite de pruebas `pytest` o `unittest` completa y lista para copiar y pegar que cubre la nueva lógica y los casos límite (*edge cases*).
+### 2. Auto-Test Generator & Security Rule Engine (PR Reviewer)
+- **Static Security Engine**: Diff additions are pre-scanned against patterns for API keys, OpenAI/GitHub/AWS tokens, JWT secrets, DB connection strings, SQL injection strings, directory traversal, and dynamic `eval`/`exec`.
+- **Auto-Test Generator**: If code changes lack unit tests, the reviewer generates a complete, copy-pasteable `pytest` or `unittest` test suite covering the new logic and edge cases.
 
-### 3. Cambios Disruptivos Semánticos y Guía de Migración (Docs & Release)
-Identifica automáticamente cambios disruptivos (*breaking changes*) en los pull requests fusionados (APIs renombradas/eliminadas, firmas de funciones alteradas, variables de entorno modificadas) y genera una sección dedicada `### ⚠️ Breaking Changes & Migration Guide` en `CHANGELOG.md` con ejemplos de migración Antes/Después paso a paso.
+### 3. Semantic Breaking Changes & Migration Guide (Docs & Release)
+Automatically identifies breaking changes across merged pull requests (renamed/deleted APIs, altered function signatures, modified environment variables) and generates a dedicated `### ⚠️ Breaking Changes & Migration Guide` in `CHANGELOG.md` with step-by-step Before/After migration examples.
 
-### 4. PRs de Auto-Curación Real (CI Debugger)
-Cuando un flujo de trabajo de CI falla, el depurador de CI diagnostica el fallo y —para errores específicos y corregibles (versiones de dependencias fijas, errores tipográficos, problemas de sintaxis, importaciones rotas)— crea una rama dedicada (`auto-fix/ci-run-<run_id>`), confirma la corrección utilizando la API de GitHub y abre un Pull Request listo para su revisión.
+### 4. Real Auto-Heal PRs (CI Debugger)
+When a CI workflow fails, the CI debugger diagnoses the failure and—for targeted, fixable errors (dependency pins, typos, syntax issues, broken imports)—creates a dedicated branch (`auto-fix/ci-run-<run_id>`), commits the fix using the GitHub API, and opens a Pull Request ready for review.
 
-### 5. Mentor de Integración y Validación de Contribuidores (Community & Translation)
-- **Validación de Commits Convencionales**: Inspecciona todos los asuntos de los commits en el Pull Request en comparación con los estándares de commits convencionales (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
-- **Verificación de Sincronización de Ramas**: Compara la rama del PR con la rama de destino y advierte si se ha quedado atrás.
-- **Mentoría Localizada**: Detecta el idioma principal del contribuidor a partir de la ubicación/biografía de su perfil o del contenido del Pull Request y ofrece una mentoría cálida, localizada y orientación para su integración.
+### 5. Contributor Lint & Onboarding Mentor (Community & Translation)
+- **Conventional Commits Lint**: Inspects all commit subjects in the PR against conventional commit standards (`feat:`, `fix:`, `docs:`, `chore:`, etc.).
+- **Branch Sync Check**: Compares the PR branch against the target branch and warns if it has fallen behind.
+- **Localized Mentorship**: Detects the contributor's primary language from profile location/bio or PR content and delivers warm, localized mentorship and onboarding guidance.
 
 ---
 
@@ -86,20 +86,20 @@ opensource-agents/
 
 ## 🚀 Instrucciones de Configuración / Petunjuk Pengaturan
 
-### 1. Almacenar el Secret del Repositorio en GitHub
+### 1. Guardar el Secret del Repositorio en GitHub
 
 1. Abre tu repositorio en GitHub.
 2. Ve a **Settings** > **Secrets and variables** > **Actions**.
 3. Haz clic en **New repository secret**.
-4. Nombre: `OPENAI_API_KEY`
-5. Valor: Tu clave de API de OpenAI que comienza con `sk-...`
+4. Name: `OPENAI_API_KEY`
+5. Value: Tu clave de API de OpenAI que comienza con `sk-...`
 6. Haz clic en **Add secret**.
 
-> **Nota:** `GITHUB_TOKEN` se crea e inyecta automáticamente mediante GitHub Actions para cada ejecución. No necesitas agregarlo manualmente.
+> **Nota:** `GITHUB_TOKEN` se crea e inyecta automáticamente mediante GitHub Actions en cada ejecución. No necesitas agregarlo manualmente.
 
-### 2. Habilitar Permisos de Flujo de Trabajo
+### 2. Habilitar Permisos de Workflow
 
-De forma predeterminada, los tokens de GitHub Actions tienen permisos de solo lectura en los nuevos repositorios. Habilita el acceso de escritura:
+Por defecto, los tokens de GitHub Actions tienen permisos de solo lectura en los nuevos repositorios. Habilita el acceso de escritura:
 
 1. Ve a **Settings** > **Actions** > **General**.
 2. Desplázate hasta **Workflow permissions**.
@@ -109,7 +109,7 @@ De forma predeterminada, los tokens de GitHub Actions tienen permisos de solo le
 
 ### 3. Pruebas Locales
 
-Para probar los scripts localmente antes de hacer *push*:
+Para probar los scripts localmente antes de hacer push:
 
 ```bash
 # Clone the repository
@@ -128,7 +128,7 @@ cp .env.example .env
 # Edit .env with your actual OPENAI_API_KEY and GITHUB_TOKEN
 ```
 
-Ejecuta una comprobación de sintaxis en todos los scripts:
+Ejecuta una verificación de sintaxis en todos los scripts:
 
 ```bash
 python -m py_compile scripts/*.py
@@ -138,10 +138,10 @@ python -m py_compile scripts/*.py
 
 ## ⚙️ Configuración y Personalización
 
-- **Modelo**: Todos los scripts usan `gpt-4o-mini` para tiempos de respuesta rápidos y bajo coste. Puedes cambiar `model="gpt-4o-mini"` por `gpt-4o` en `scripts/*.py` si es necesario.
-- **Prompts**: Edita los *prompts* en `.github/prompts/` para adaptarlos a los estándares de codificación de tu proyecto, tono de voz o etiquetas de issues específicas.
-- **Umbral de Duplicados**: En `scripts/issue_triage.py`, ajusta `DUPLICATE_THRESHOLD = 0.90` (de 0.0 a 1.0) para controlar cuán agresivamente se marcan los issues similares.
-- **Idiomas de Destino**: En `scripts/community_translate.py`, modifica `TARGET_LANGUAGES` para agregar o eliminar códigos de idioma.
+- **Modelo**: Todos los scripts usan `gpt-4o-mini` para tiempos de respuesta rápidos y bajo costo. Puedes cambiar `model="gpt-4o-mini"` por `gpt-4o` en `scripts/*.py` si es necesario.
+- **Prompts**: Edita los prompts en `.github/prompts/` para adaptarlos a los estándares de código, tono de voz o etiquetas de issues específicos de tu proyecto.
+- **Umbral de Duplicados**: En `scripts/issue_triage.py`, ajusta `DUPLICATE_THRESHOLD = 0.90` (de 0.0 a 1.0) para controlar qué tan agresivamente se marcan los issues similares.
+- **Idiomas Destino**: En `scripts/community_translate.py`, modifica `TARGET_LANGUAGES` para agregar o eliminar códigos de idioma.
 
 ---
 

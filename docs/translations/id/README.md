@@ -6,57 +6,57 @@
 
 ---
 
-## 🤖 The 5 Agents
+## 🤖 5 Agent Utama
 
-| Agent | Workflow | Script | Trigger | Capabilities |
-|-------|----------|--------|---------|--------------|
-| **1. Issue Triage** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | Mengkategorikan label (`bug`, `enhancement`, `documentation`, `question`), mendeteksi issue duplikat melalui kesamaan cosine embeddings, menjawab pertanyaan dengan tautan FAQ, **smart severity scoring** (`low`, `medium`, `high`, `critical`) dengan label SLA `sla:24h` otomatis, dan penyintesis **Automated Bug Reproduction Harness (MRE)** dengan verifikasi 1-perintah. |
-| **2. PR Reviewer** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | Review diff terpadu untuk bug, gaya kode, dan performa; **Static Security Engine** yang memindai diff untuk secret/token/JWT/DB URI/SQLi/path traversal/eval/exec yang tertanam dalam kode; **Auto-Test Generator** yang menyintesis suite pengujian `pytest`/`unittest` lengkap yang dapat dijalankan untuk perubahan yang belum diuji. |
-| **3. Docs & Release Notes** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | Mendeteksi penyimpangan dokumentasi (drift) dari commit; menghasilkan changelog markdown terstruktur dari PR yang digabungkan, memperbarui `CHANGELOG.md` & body release GitHub; **Semantic Breaking Changes & Migration Guide** yang mendeteksi API publik yang dihapus/diubah namanya serta perubahan tanda tangan fungsi (signature) dengan panduan migrasi Sebelum/Sesudah. |
-| **4. CI Debugger** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | Mengambil log langkah yang gagal dari zip run GitHub Actions, mendiagnosis akar masalah melalui LLM; **Real Auto-Heal PR** yang secara otomatis membuat branch (`auto-fix/ci-run-<id>`), melakukan commit perbaikan file yang ditargetkan, dan membuka Pull Request beserta penjelasan diagnosis dan perbaikannya. |
-| **5. Community & Translation** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | Menerjemahkan dokumentasi ke 5 bahasa (`id`, `zh`, `ja`, `es`, `ar`); **Contributor Lint & Onboarding Mentor** yang memeriksa pesan commit PR terhadap standar Conventional Commits, memverifikasi sinkronisasi branch, dan memberikan bimbingan personal yang penuh empati dalam bahasa ibu kontributor. |
+| Agent | Workflow | Script | Trigger | Kapasitas |
+|-------|----------|--------|---------|-----------|
+| **1. Issue Triage** | `.github/workflows/issue-triage.yml` | `scripts/issue_triage.py` | `issues: opened` | Mengkategorikan label (`bug`, `enhancement`, `documentation`, `question`), mendeteksi duplikat issue melalui kemiripan cosine embeddings, menjawab pertanyaan dengan tautan FAQ, **penilaian tingkat keparahan cerdas** (`low`, `medium`, `high`, `critical`) dengan label SLA otomatis `sla:24h`, serta penyusun **Automated Bug Reproduction Harness (MRE)** dengan verifikasi 1 perintah. |
+| **2. PR Reviewer** | `.github/workflows/pr-reviewer.yml` | `scripts/pr_reviewer.py` | `pull_request: opened, synchronize` | Review unified diff untuk bug, gaya kode, dan performa; **Static Security Engine** yang memindai diff untuk mencari kredensial/token/JWT/URI database/SQLi/path traversal/eval/exec hardcoded; **Auto-Test Generator** yang menyintesis rangkaian pengujian `pytest`/`unittest` lengkap yang dapat dijalankan untuk perubahan yang belum diuji. |
+| **3. Docs & Release Notes** | `.github/workflows/docs-release.yml` | `scripts/docs_release.py` | `push: main`, `release: published` | Mendeteksi penyimpangan dokumentasi dari commit; menghasilkan changelog markdown terstruktur dari PR yang digabungkan, memperbarui `CHANGELOG.md` & body rilis GitHub; **Semantic Breaking Changes & Migration Guide** yang mendeteksi API publik yang dihapus/diubah namanya serta perubahan signature dengan panduan migrasi Sebelum/Sesudah. |
+| **4. CI Debugger** | `.github/workflows/ci-debug.yml` | `scripts/ci_debug.py` | `workflow_run: completed (failure)` | Mengambil log langkah yang gagal dari file zip run GitHub Actions, mendiagnosis akar masalah melalui LLM; **Real Auto-Heal PR** yang secara otomatis membuat branch (`auto-fix/ci-run-<id>`), melakukan commit perbaikan file yang ditargetkan, dan membuka Pull Request dengan penjelasan diagnosis serta perbaikannya. |
+| **5. Community & Translation** | `.github/workflows/community-translate.yml` | `scripts/community_translate.py` | `issues: labeled ('translate')`, `schedule (weekly)`, `pull_request: opened` | Menerjemahkan dokumentasi ke 5 bahasa (`id`, `zh`, `ja`, `es`, `ar`); **Contributor Lint & Onboarding Mentor** yang memeriksa pesan commit PR terhadap Conventional Commits, memverifikasi sinkronisasi branch, dan memberikan bimbingan personal yang empatik dalam bahasa ibu kontributor. |
 
 ---
 
-## 🌟 Advanced Superpowers
+## 🌟 Fitur Unggulan Lanjutan
 
 ### 1. Automated Bug Reproduction Harness (Issue Triage)
-Saat laporan bug diajukan, agent triage menganalisis stack trace dan cuplikan kode untuk menyintesis skrip reproduksi mandiri yang dapat dijalankan (`python`, `javascript`, atau `sh`) dan mempostingnya langsung ke issue tersebut:
+Saat laporan bug diajukan, agent triage menganalisis stack trace dan cuplikan kode untuk menyintesis skrip reproduksi mandiri yang dapat dijalankan (`python`, `javascript`, atau `sh`) dan mempostingnya langsung ke issue:
 ```bash
 # 🤖 Automated Bug Reproduction Harness
 # Jalankan dengan satu perintah:
 python repro.py
 ```
-Bug kritis akan secara otomatis menerima label `severity:critical` dan `sla:24h` untuk penanganan insiden yang dipercepat.
+Bug kritis secara otomatis menerima label `severity:critical` dan `sla:24h` untuk penanganan insiden yang dipercepat.
 
 ### 2. Auto-Test Generator & Security Rule Engine (PR Reviewer)
-- **Static Security Engine**: Penambahan diff dipindai terlebih dahulu terhadap pola untuk kunci API, token OpenAI/GitHub/AWS, secret JWT, string koneksi database, string SQL injection, directory traversal, dan `eval`/`exec` dinamis.
-- **Auto-Test Generator**: Jika perubahan kode tidak memiliki unit test, reviewer akan menghasilkan suite pengujian `pytest` atau `unittest` yang lengkap dan siap disalin untuk mencakup logika baru dan kasus batas (edge cases).
+- **Static Security Engine**: Penambahan diff dipindai terlebih dahulu terhadap pola kunci API, token OpenAI/GitHub/AWS, secret JWT, string koneksi database, string SQL injection, directory traversal, dan `eval`/`exec` dinamis.
+- **Auto-Test Generator**: Jika perubahan kode tidak memiliki unit test, reviewer akan menghasilkan rangkaian pengujian `pytest` atau `unittest` yang lengkap dan siap disalin yang mencakup logika baru dan edge case.
 
 ### 3. Semantic Breaking Changes & Migration Guide (Docs & Release)
-Secara otomatis mengidentifikasi breaking changes di seluruh pull request yang digabungkan (API yang diubah namanya/dihapus, signature fungsi yang diubah, variabel lingkungan yang dimodifikasi) dan menghasilkan bagian khusus `### ⚠️ Breaking Changes & Migration Guide` di dalam `CHANGELOG.md` lengkap dengan contoh migrasi Sebelum/Sesudah langkah demi langkah.
+Secara otomatis mengidentifikasi breaking changes di seluruh pull request yang digabungkan (API yang diubah namanya/dihapus, signature fungsi yang diubah, variabel lingkungan yang dimodifikasi) dan menghasilkan `### ⚠️ Breaking Changes & Migration Guide` khusus di `CHANGELOG.md` lengkap dengan contoh migrasi Sebelum/Sesudah langkah demi langkah.
 
 ### 4. Real Auto-Heal PRs (CI Debugger)
-Ketika sebuah workflow CI gagal, CI debugger mendiagnosis kegagalan tersebut dan—untuk error yang ditargetkan dan dapat diperbaiki (pin dependensi, salah ketik, masalah sintaksis, impor yang rusak)—membuat branch khusus (`auto-fix/ci-run-<run_id>`), melakukan commit perbaikan menggunakan GitHub API, dan membuka Pull Request yang siap untuk direview.
+Saat workflow CI gagal, CI debugger mendiagnosis kegagalan tersebut dan—untuk error yang ditargetkan dan dapat diperbaiki (pin dependensi, salah ketik, masalah sintaksis, impor yang rusak)—membuat branch khusus (`auto-fix/ci-run-<run_id>`), melakukan commit perbaikan menggunakan GitHub API, dan membuka Pull Request yang siap untuk direview.
 
 ### 5. Contributor Lint & Onboarding Mentor (Community & Translation)
 - **Conventional Commits Lint**: Memeriksa semua subjek commit dalam PR terhadap standar conventional commits (`feat:`, `fix:`, `docs:`, `chore:`, dll.).
-- **Branch Sync Check**: Membandingkan branch PR dengan branch target dan memberikan peringatan jika branch tersebut tertinggal.
-- **Localized Mentorship**: Mendeteksi bahasa utama kontributor dari lokasi/bio profil atau konten PR dan memberikan bimbingan serta panduan orientasi yang hangat dan terlokalisasi.
+- **Branch Sync Check**: Membandingkan branch PR dengan branch target dan memperingatkan jika branch tersebut tertinggal.
+- **Localized Mentorship**: Mendeteksi bahasa utama kontributor dari lokasi/bio profil atau konten PR dan memberikan bimbingan serta panduan orientasi yang hangat dan dilokalisasi.
 
 ---
 
-## 📁 Repository Structure
+## 📁 Struktur Repository
 
 ```
 opensource-agents/
 ├── .github/
 │   ├── prompts/
 │   │   ├── ci_debug.txt             # System prompt: Diagnosis log CI
-│   │   ├── community_translate.txt  # System prompt: Aturan terjemahan dokumentasi
-│   │   ├── docs_release.txt         # System prompt: Analisis changelog & dokumentasi
+│   │   ├── community_translate.txt  # System prompt: Aturan terjemahan dokumen
+│   │   ├── docs_release.txt         # System prompt: Analisis changelog & dokumen
 │   │   ├── issue_triage.txt         # System prompt: Klasifikasi issue
-│   │   └── pr_reviewer.txt          # System prompt: Kriteria review kode
+│   │   └── pr_reviewer.txt          # System prompt: Kriteria code review
 │   └── workflows/
 │       ├── ci-debug.yml             # Workflow Agent 4
 │       ├── community-translate.yml  # Workflow Agent 5
@@ -64,7 +64,7 @@ opensource-agents/
 │       ├── issue-triage.yml         # Workflow Agent 1
 │       └── pr-reviewer.yml          # Workflow Agent 2
 ├── docs/
-│   └── translations/                # Dihasilkan secara otomatis oleh Agent 5
+│   └── translations/                # Dibuat otomatis oleh Agent 5
 │       ├── ar/
 │       ├── es/
 │       ├── id/
@@ -84,46 +84,46 @@ opensource-agents/
 
 ---
 
-## 🚀 Setup Instructions / Petunjuk Pengaturan
+## 🚀 Petunjuk Pengaturan
 
-### 1. Store GitHub Repo Secret
+### 1. Simpan GitHub Repo Secret
 
 1. Buka repository Anda di GitHub.
-2. Masuk ke **Settings** > **Secrets and variables** > **Actions**.
+2. Pergi ke **Settings** > **Secrets and variables** > **Actions**.
 3. Klik **New repository secret**.
 4. Name: `OPENAI_API_KEY`
 5. Value: Kunci API OpenAI Anda yang dimulai dengan `sk-...`
 6. Klik **Add secret**.
 
-> **Catatan:** `GITHUB_TOKEN` dibuat secara otomatis dan disuntikkan oleh GitHub Actions untuk setiap proses run. Anda tidak perlu menambahkannya secara manual.
+> **Catatan:** `GITHUB_TOKEN` secara otomatis dibuat dan disuntikkan oleh GitHub Actions untuk setiap kali run. Anda tidak perlu menambahkannya secara manual.
 
-### 2. Enable Workflow Permissions
+### 2. Aktifkan Izin Workflow
 
-Secara default, token GitHub Actions memiliki izin baca-saja (read-only) pada repository baru. Aktifkan akses tulis:
+Secara default, token GitHub Actions memiliki izin baca saja (read-only) di repository baru. Aktifkan akses tulis:
 
-1. Masuk ke **Settings** > **Actions** > **General**.
-2. Gulir ke bagian **Workflow permissions**.
+1. Pergi ke **Settings** > **Actions** > **General**.
+2. Gulir ke **Workflow permissions**.
 3. Pilih **Read and write permissions**.
 4. Centang **Allow GitHub Actions to create and approve pull requests**.
 5. Klik **Save**.
 
-### 3. Local Testing
+### 3. Pengujian Lokal
 
 Untuk menguji skrip secara lokal sebelum melakukan push:
 
 ```bash
-# Clone the repository
+# Clone repository
 git clone https://github.com/your-username/opensource-agents.git
 cd opensource-agents
 
-# Set up virtual environment
+# Atur lingkungan virtual
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Pada Windows: .venv\Scripts\activate
 
-# Install dependencies
+# Instal dependensi
 pip install -r requirements.txt
 
-# Configure environment variables
+# Konfigurasikan variabel lingkungan
 cp .env.example .env
 # Edit .env dengan OPENAI_API_KEY dan GITHUB_TOKEN asli Anda
 ```
@@ -136,15 +136,15 @@ python -m py_compile scripts/*.py
 
 ---
 
-## ⚙️ Configuration & Customization
+## ⚙️ Konfigurasi & Kustomisasi
 
-- **Model**: Semua skrip menggunakan `gpt-4o-mini` untuk waktu respons yang cepat dan biaya yang rendah. Anda dapat mengubah `model="gpt-4o-mini"` menjadi `gpt-4o` di dalam `scripts/*.py` jika diperlukan.
-- **Prompts**: Edit prompt di dalam `.github/prompts/` agar sesuai dengan standar pengkodean proyek Anda, gaya bahasa, atau label issue tertentu.
-- **Duplicate Threshold**: Di dalam `scripts/issue_triage.py`, sesuaikan `DUPLICATE_THRESHOLD = 0.90` (0.0 hingga 1.0) untuk mengontrol seberapa agresif issue yang serupa ditandai.
-- **Target Languages**: Di dalam `scripts/community_translate.py`, modifikasi `TARGET_LANGUAGES` untuk menambah atau menghapus kode bahasa.
+- **Model**: Semua skrip menggunakan `gpt-4o-mini` untuk waktu respons yang cepat dan biaya yang rendah. Anda dapat mengubah `model="gpt-4o-mini"` menjadi `gpt-4o` di `scripts/*.py` jika diperlukan.
+- **Prompts**: Edit prompt di `.github/prompts/` agar sesuai dengan standar koding proyek Anda, gaya bahasa, atau label issue tertentu.
+- **Duplicate Threshold**: Di `scripts/issue_triage.py`, sesuaikan `DUPLICATE_THRESHOLD = 0.90` (0.0 hingga 1.0) untuk mengontrol seberapa agresif issue yang mirip ditandai.
+- **Target Languages**: Di `scripts/community_translate.py`, ubah `TARGET_LANGUAGES` untuk menambah atau menghapus kode bahasa.
 
 ---
 
-## 📄 License
+## 📄 Lisensi
 
-MIT License. Bebas digunakan dan dimodifikasi untuk proyek open-source maupun komersial apa pun.
+Lisensi MIT. Bebas digunakan dan dimodifikasi untuk proyek open-source atau komersial apa pun.
