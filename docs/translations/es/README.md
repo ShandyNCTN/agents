@@ -2,11 +2,11 @@
 
 > 5 autonomous GitHub Actions agents powered by OpenAI GPT-4o-mini to streamline open-source project management: issue triage, PR review, documentation sync, CI failure debugging, and multi-language community translation.
 
-*Sistem otomasi 5 agent GitHub Actions bertenaga OpenAI GPT-4o-mini untuk mempermudah pengelolaan proyek open-source: triage issue, review PR, sinkronisasi dokumentasi & rilis, diagnosis kegagalan CI, dan penerjemahan komunitas multi-bahasa.*
+*Sistema de automatización de 5 agentes de GitHub Actions impulsados por OpenAI GPT-4o-mini para optimizar la gestión de proyectos open-source: triage de issues, revisión de PRs, sincronización de documentación y lanzamientos, diagnóstico de fallos en la CI y traducción comunitaria multilingüe.*
 
 ---
 
-## 🤖 Los 5 Agents
+## 🤖 The 5 Agents
 
 | Agent | Workflow | Script | Trigger | Capabilities |
 |-------|----------|--------|---------|--------------|
@@ -18,7 +18,7 @@
 
 ---
 
-## 🌟 Superpoderes Avanzados
+## 🌟 Advanced Superpowers
 
 ### 1. Automated Bug Reproduction Harness (Issue Triage)
 When a bug report is filed, the triage agent analyzes stack traces and code snippets to synthesize a standalone, runnable reproduction script (`python`, `javascript`, or `sh`) and posts it directly to the issue:
@@ -46,7 +46,7 @@ When a CI workflow fails, the CI debugger diagnoses the failure and—for target
 
 ---
 
-## 📁 Estructura del Repositorio
+## 📁 Repository Structure
 
 ```
 opensource-agents/
@@ -84,32 +84,32 @@ opensource-agents/
 
 ---
 
-## 🚀 Instrucciones de Configuración / Petunjuk Pengaturan
+## 🚀 Setup Instructions / Instrucciones de Configuración
 
-### 1. Guardar el Secret del Repositorio en GitHub
+### 1. Store GitHub Repo Secret
 
-1. Abre tu repositorio en GitHub.
-2. Ve a **Settings** > **Secrets and variables** > **Actions**.
-3. Haz clic en **New repository secret**.
+1. Open your repository on GitHub.
+2. Go to **Settings** > **Secrets and variables** > **Actions**.
+3. Click **New repository secret**.
 4. Name: `OPENAI_API_KEY`
-5. Value: Tu clave de API de OpenAI que comienza con `sk-...`
-6. Haz clic en **Add secret**.
+5. Value: Your OpenAI API key starting with `sk-...`
+6. Click **Add secret**.
 
-> **Nota:** `GITHUB_TOKEN` se crea e inyecta automáticamente mediante GitHub Actions en cada ejecución. No necesitas agregarlo manualmente.
+> **Note:** `GITHUB_TOKEN` is automatically created and injected by GitHub Actions for every run. You do not need to add it manually.
 
-### 2. Habilitar Permisos de Workflow
+### 2. Enable Workflow Permissions
 
-Por defecto, los tokens de GitHub Actions tienen permisos de solo lectura en los nuevos repositorios. Habilita el acceso de escritura:
+By default, GitHub Actions tokens have read-only permissions in new repositories. Enable write access:
 
-1. Ve a **Settings** > **Actions** > **General**.
-2. Desplázate hasta **Workflow permissions**.
-3. Selecciona **Read and write permissions**.
-4. Marca la casilla **Allow GitHub Actions to create and approve pull requests**.
-5. Haz clic en **Save**.
+1. Go to **Settings** > **Actions** > **General**.
+2. Scroll to **Workflow permissions**.
+3. Select **Read and write permissions**.
+4. Check **Allow GitHub Actions to create and approve pull requests**.
+5. Click **Save**.
 
-### 3. Pruebas Locales
+### 3. Local Testing
 
-Para probar los scripts localmente antes de hacer push:
+To test scripts locally before pushing:
 
 ```bash
 # Clone the repository
@@ -128,7 +128,7 @@ cp .env.example .env
 # Edit .env with your actual OPENAI_API_KEY and GITHUB_TOKEN
 ```
 
-Ejecuta una verificación de sintaxis en todos los scripts:
+Run a syntax check across all scripts:
 
 ```bash
 python -m py_compile scripts/*.py
@@ -136,15 +136,15 @@ python -m py_compile scripts/*.py
 
 ---
 
-## ⚙️ Configuración y Personalización
+## ⚙️ Configuration & Customization
 
-- **Modelo**: Todos los scripts usan `gpt-4o-mini` para tiempos de respuesta rápidos y bajo costo. Puedes cambiar `model="gpt-4o-mini"` por `gpt-4o` en `scripts/*.py` si es necesario.
-- **Prompts**: Edita los prompts en `.github/prompts/` para adaptarlos a los estándares de código, tono de voz o etiquetas de issues específicos de tu proyecto.
-- **Umbral de Duplicados**: En `scripts/issue_triage.py`, ajusta `DUPLICATE_THRESHOLD = 0.90` (de 0.0 a 1.0) para controlar qué tan agresivamente se marcan los issues similares.
-- **Idiomas Destino**: En `scripts/community_translate.py`, modifica `TARGET_LANGUAGES` para agregar o eliminar códigos de idioma.
+- **Model**: All scripts use `gpt-4o-mini` for fast response times and low cost. You can change `model="gpt-4o-mini"` to `gpt-4o` in `scripts/*.py` if needed.
+- **Prompts**: Edit prompts in `.github/prompts/` to fit your project's coding standards, tone of voice, or specific issue labels.
+- **Duplicate Threshold**: In `scripts/issue_triage.py`, adjust `DUPLICATE_THRESHOLD = 0.90` (0.0 to 1.0) to control how aggressively similar issues are flagged.
+- **Target Languages**: In `scripts/community_translate.py`, modify `TARGET_LANGUAGES` to add or remove language codes.
 
 ---
 
-## 📄 Licencia
+## 📄 License
 
-Licencia MIT. Libre de usar y modificar para cualquier proyecto de código abierto o comercial.
+MIT License. Free to use and modify for any open-source or commercial project.

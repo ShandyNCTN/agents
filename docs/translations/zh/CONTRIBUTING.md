@@ -16,7 +16,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ## How to Contribute / 如何贡献
 
-### 1. Reporting Issues / 报告问题
+### 1. Reporting Issues / 报告 Issue
 - Check existing issues before opening a new one to avoid duplicates.
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.

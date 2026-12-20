@@ -6,7 +6,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Code of Conduct / مدونة السلوك
+## Code of Conduct
 
 - Be welcoming, inclusive, and respectful to all contributors.
 - Keep discussions constructive and focused on the technical work.
@@ -14,14 +14,14 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## How to Contribute / كيف تساهم
+## How to Contribute
 
-### 1. Reporting Issues / الإبلاغ عن المشكلات
+### 1. Reporting Issues
 - Check existing issues before opening a new one to avoid duplicates.
 - Use clear, descriptive titles.
 - For bug reports, include steps to reproduce, expected vs actual behavior, and system details.
 
-### 2. Pull Requests / طلبات السحب (Pull Requests)
+### 2. Pull Requests
 1. Fork the repository and create your branch from `main`:
    ```bash
    git checkout -b feature/your-feature-name
@@ -45,7 +45,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Development Guidelines / إرشادات التطوير
+## Development Guidelines
 
 - **AI Agents**: Scripts use `openai` v1+ syntax and target `gpt-4o-mini` to keep API costs minimal.
 - **Prompts**: Store system prompts in `.github/prompts/<agent_name>.txt` rather than embedding long strings in Python code.
@@ -53,7 +53,7 @@ Terima kasih atas minat Anda untuk berkontribusi. Kami menerima semua bentuk kon
 
 ---
 
-## Translations / الترجمات
+## Translations
 
 We maintain community translations for documentation files in `docs/translations/`:
 - `id` — Indonesian (Bahasa Indonesia)
